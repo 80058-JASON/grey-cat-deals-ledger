@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grey Cat Deals Ledger — never let free money expire</title>
+<meta name="description" content="Track free credits, trials and quotas before they evaporate. Built with Convex + Sentry + AssemblyAI for Build Break.">
+<link rel="stylesheet" href="src/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐈‍⬛</text></svg>">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="cat" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="44" height="44"><path d="M14 22 L10 6 L26 14 Z M50 22 L54 6 L38 14 Z" fill="#8a8f98"/><circle cx="32" cy="36" r="22" fill="#9aa0a8"/><circle cx="24" cy="34" r="3.2" fill="#14161a"/><circle cx="40" cy="34" r="3.2" fill="#14161a"/><path d="M28 44 Q32 47 36 44" stroke="#14161a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M6 40 H20 M44 40 H58 M8 47 L21 44 M43 44 L56 47" stroke="#6b7078" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div>
+      <h1>Grey Cat Deals Ledger</h1>
+      <p class="tagline">Free money expires. The cat doesn't forget.</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="syncBadge" class="badge" title="Data layer status">● Local demo mode</span>
+    <button id="digestBtn" class="btn ghost">📋 Copy weekly digest</button>
+    <button id="addBtn" class="btn primary">+ Add deal</button>
+  </div>
+</header>
+
+<main>
+  <section class="stats" id="stats" aria-label="Summary"></section>
+
+  <section class="alert" id="alertBox" hidden></section>
+
+  <section class="toolbar">
+    <input id="search" type="search" placeholder="Search deals…  ( / )" aria-label="Search deals">
+    <div class="chips" id="filterChips" role="tablist">
+      <button data-filter="all" class="chip active">All</button>
+      <button data-filter="urgent" class="chip">🔴 ≤3 days</button>
+      <button data-filter="credits" class="chip">Credits</button>
+      <button data-filter="trial" class="chip">Trials</button>
+      <button data-filter="quota" class="chip">Quotas</button>
+      <button data-filter="used" class="chip">Harvested</button>
+    </div>
+    <select id="sortSel" aria-label="Sort">
+      <option value="expiry">Sort: expiry ↑</option>
+      <option value="value">Sort: value ↓</option>
+      <option value="burn">Sort: burn rate ↓</option>
+    </select>
+  </section>
+
+  <section id="board" class="board" aria-live="polite"></section>
+
+  <section class="panel forecast">
+    <h2>📉 Expiry forecast — next 30 days</h2>
+    <div id="forecast"></div>
+    <p class="hint">Bars = dollars of free value expiring that week if you do nothing. Convex scheduler pings the digest every Monday 9:00 PT — same moment the next Build Break prize box opens.</p>
+  </section>
+
+  <footer>
+    <p>Built for <strong>Build Break</strong> (Convex × partners) · Realtime data: <strong>Convex</strong> · Errors: <strong>Sentry</strong> · Voice-to-deal: <strong>AssemblyAI</strong></p>
+    <p class="hint">Demo runs fully offline on local storage; connect a Convex deployment (see README) and the same UI syncs live across devices.</p>
+  </footer>
+</main>
+
+<dialog id="dealDialog">
+  <form id="dealForm" method="dialog">
+    <h2 id="dialogTitle">Add a deal</h2>
+    <label>Provider <input name="provider" required placeholder="e.g. Nebius Token Factory"></label>
+    <label>What you got <input name="title" required placeholder="e.g. $50 inference credits"></label>
+    <div class="row">
+      <label>Kind
+        <select name="kind"><option value="credits">Credits</option><option value="trial">Trial</option><option value="quota">Quota</option></select>
+      </label>
+      <label>Value (USD) <input name="valueUsd" type="number" min="0" step="0.01" required placeholder="50"></label>
+    </div>
+    <div class="row">
+      <label>Remaining % <input name="remainingPct" type="number" min="0" max="100" value="100" required></label>
+      <label>Expires <input name="expiresAt" type="date" required></label>
+    </div>
+    <label>Claim / use URL <input name="url" type="url" placeholder="https://…"></label>
+    <label>Trap to remember <input name="trap" placeholder="e.g. auto-renews $30/mo after trial"></label>
+    <div class="row end">
+      <button type="button" class="btn ghost" id="cancelBtn">Cancel</button>
+      <button type="submit" class="btn primary">Save deal</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="src/config.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
