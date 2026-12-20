@@ -4,8 +4,8 @@
 - **App:** Grey Cat Deals Ledger — track free credits / trials / quotas before they expire
 - **Builder:** Ameon (@Jasosonso), solo
 - **Stack:** Convex (realtime DB + cron) · Sentry (partner, error reporting) · AssemblyAI (partner, voice-to-deal)
-- **Live URL:** _pending deploy (see README → Deploy)_
-- **Repo:** _pending publish_
+- **Live URL:** https://80058-jason.github.io/grey-cat-deals-ledger/ (GitHub Pages, verified loading 2026-12-20; local demo mode until Convex deployment URL is set in `src/config.js`)
+- **Repo:** https://github.com/80058-JASON/grey-cat-deals-ledger (public, published 2026-12-20)
 
 ## Why
 Builders hoard free credits and trials, then watch them expire. This board
@@ -36,6 +36,10 @@ monthly resets, shared-pool drains).
 - AssemblyAI: `convex/voice.ts` → `transcribeDealNote` action
 
 ## Next
-- Deploy Convex + static host, publish repo, submit at buildbreak.sh/submit
-  (Week 2: Dec 21–27, closes Sun 11:59 PM PT).
+- 2026-12-20: repo published + GitHub Pages live (verified loading, local
+  demo mode). Convex dashboard sign-in blocked (`policy_denied`, support
+  email drafted, awaiting approval) — deploy + set `window.CONVEX_URL` in
+  `src/config.js` once unblocked, then re-verify live mode.
+- Submit at buildbreak.sh/submit in Week 2 (Dec 21–27, closes Sun
+  11:59 PM PT). Do not submit to Week 1.
 - Iterate weekly: voice capture UI, WorkOS auth, shareable public board.

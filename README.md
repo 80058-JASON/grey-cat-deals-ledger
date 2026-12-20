@@ -10,6 +10,8 @@ each deal, and forecasts the next 30 days of expiring value.
 
 Built for **Build Break** (Convex × partners, Dec 14 – Jan 15).
 
+**Live:** https://80058-jason.github.io/grey-cat-deals-ledger/ · **Repo:** https://github.com/80058-JASON/grey-cat-deals-ledger
+
 ![Desktop](shot-desktop.png)
 
 ## Features
