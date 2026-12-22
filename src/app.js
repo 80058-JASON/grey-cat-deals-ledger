@@ -4,6 +4,8 @@
    otherwise a fully-working local demo backed by localStorage, so judges can run it
    with zero accounts. Sentry is initialised only when a DSN is provided. */
 
+import { buildExpiryIcs, buildRescuePlan } from "./ledger-export.js";
+
 const DAY = 86400000;
 const now = () => Date.now();
 const inDays = (d) => now() + d * DAY;
@@ -133,6 +135,8 @@ function render(){
   $("#board").innerHTML = list.length ? list.map(card).join("") :
     `<div class="empty">🐈‍⬛ Nothing here. Add a deal before it expires unnoticed.</div>`;
   renderForecast(active);
+  const openRescue = $("#rescuePanel");
+  if(openRescue && !openRescue.hidden) fillRescuePlan();
 }
 
 function card(d){
@@ -228,6 +232,81 @@ $("#digestBtn").addEventListener("click", async ()=>{
     `Total on the table: ${money(active.reduce((s,d)=>s+remainingUsd(d),0))}`];
   try{ await navigator.clipboard.writeText(lines.join("\n")); toast("📋 Digest copied — paste it anywhere"); }
   catch(err){ reportError(err); toast("Clipboard blocked — digest is in the console"); console.log(lines.join("\n")); }
+});
+
+function downloadTextFile(filename, text, mime){
+  const blob = new Blob([text], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.rel = "noopener";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+}
+
+$("#calendarBtn").addEventListener("click", ()=>{
+  const ics = buildExpiryIcs(deals, { now: now() });
+  downloadTextFile("grey-cat-expiry.ics", ics, "text/calendar;charset=utf-8");
+  const count = deals.filter(d=>!d.harvested).length;
+  toast(count ? `📅 Downloaded ${count} expiry event(s)` : "📅 Downloaded an empty expiry calendar");
+});
+
+const rescuePanel = $("#rescuePanel");
+const rescueText = $("#rescueText");
+const rescueBtn = $("#rescueBtn");
+
+function fillRescuePlan(){
+  rescueText.value = buildRescuePlan(deals, { now: now() });
+}
+
+function setRescueOpen(open){
+  rescuePanel.hidden = !open;
+  rescueBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  if(open){
+    fillRescuePlan();
+    rescueText.focus();
+    rescueText.select();
+  } else {
+    rescueBtn.focus();
+  }
+}
+
+async function copyPlainText(text, fallbackEl){
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(text);
+      return "clipboard";
+    }
+  }catch(err){ reportError(err); }
+  if(fallbackEl){
+    fallbackEl.focus();
+    fallbackEl.select();
+    try{
+      if(document.execCommand("copy")) return "fallback";
+    }catch(err){ reportError(err); }
+  }
+  return "manual";
+}
+
+rescueBtn.addEventListener("click", ()=>{
+  setRescueOpen(rescuePanel.hidden);
+});
+$("#rescueCloseBtn").addEventListener("click", ()=>setRescueOpen(false));
+$("#rescueCopyBtn").addEventListener("click", async ()=>{
+  fillRescuePlan();
+  const result = await copyPlainText(rescueText.value, rescueText);
+  if(result==="clipboard") toast("📋 Rescue plan copied — paste it anywhere");
+  else if(result==="fallback") toast("📋 Rescue plan copied with fallback");
+  else toast("Clipboard blocked — plan is selected, copy it manually");
+});
+document.addEventListener("keydown",(e)=>{
+  if(e.key==="Escape" && !rescuePanel.hidden && !dialog.open){
+    e.preventDefault();
+    setRescueOpen(false);
+  }
 });
 
 render();

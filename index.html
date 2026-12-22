@@ -21,8 +21,10 @@
   </div>
   <div class="top-actions">
     <span id="syncBadge" class="badge" title="Data layer status">● Local demo mode</span>
-    <button id="digestBtn" class="btn ghost">📋 Copy weekly digest</button>
-    <button id="addBtn" class="btn primary">+ Add deal</button>
+    <button id="digestBtn" class="btn ghost" type="button">📋 Copy weekly digest</button>
+    <button id="calendarBtn" class="btn ghost" type="button">📅 Export expiry calendar</button>
+    <button id="rescueBtn" class="btn ghost" type="button" aria-expanded="false" aria-controls="rescuePanel">🛟 Rescue plan</button>
+    <button id="addBtn" class="btn primary" type="button">+ Add deal</button>
   </div>
 </header>
 
@@ -54,6 +56,19 @@
     <h2>📉 Expiry forecast — next 30 days</h2>
     <div id="forecast"></div>
     <p class="hint">Bars = dollars of free value expiring that week if you do nothing. Convex scheduler pings the digest every Monday 9:00 PT — same moment the next Build Break prize box opens.</p>
+  </section>
+
+  <section class="panel rescue" id="rescuePanel" hidden aria-labelledby="rescueTitle">
+    <div class="rescue-head">
+      <h2 id="rescueTitle">🛟 Rescue plan</h2>
+      <div class="rescue-actions">
+        <button id="rescueCopyBtn" class="btn" type="button">📋 Copy plan</button>
+        <button id="rescueCloseBtn" class="btn ghost" type="button">Close</button>
+      </div>
+    </div>
+    <p class="hint" id="rescueHint">Plain-text action list sorted by expiry: date, deal, remaining value, per-day burn, and trap. Copy it into notes or chat.</p>
+    <label class="sr-only" for="rescueText">Rescue plan text</label>
+    <textarea id="rescueText" readonly rows="12" spellcheck="false"></textarea>
   </section>
 
   <footer>
@@ -88,6 +103,6 @@
 
 <div id="toast" role="status"></div>
 <script src="src/config.js"></script>
-<script src="src/app.js"></script>
+<script type="module" src="src/app.js"></script>
 </body>
 </html>

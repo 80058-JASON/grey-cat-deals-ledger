@@ -21,6 +21,8 @@ Built for **Build Break** (Convex × partners, Dec 14 – Jan 15).
 - 📉 **30-day expiry forecast** — weekly bars of value that dies if you do nothing
 - ⚠️ **Trap notes** — auto-renewals, reset days, shared-pool drains, written on the card
 - 📋 **One-click weekly digest** — copy-paste summary for chat / notes / X
+- 📅 **Expiry calendar export** — one-click `.ics` download, one all-day event per active deal on its expiry date, trap + burn rate in the description
+- 🛟 **Rescue plan** — copyable action list sorted by expiry: date, deal, remaining value, per-day burn, trap
 - 🔎 Search, kind filters, sort by expiry / value / burn rate, keyboard `/` to search
 - 📱 Responsive, dark, screenshot-friendly
 

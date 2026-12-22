@@ -30,6 +30,12 @@ monthly resets, shared-pool drains).
 - **2026-12-20** — Smoke tests 8/8 PASS; desktop + mobile screenshots taken
   and visually reviewed; button-wrap defect fixed.
 
+- **2026-12-22** — Week 2 iteration: expiry-calendar `.ics` export (one all-day
+  event per active deal, escaped/folded per RFC 5545) + copyable rescue plan
+  sorted by expiry. Pure logic in `src/ledger-export.js`, smoke tests 42/42 PASS.
+  Still local demo mode on the live URL until Convex deployment is unblocked;
+  no partner integration is faked.
+
 ## Evidence of partner use
 - Convex: `convex/schema.ts`, `convex/deals.ts`, `convex/crons.ts`
 - Sentry: `src/app.js` → `initSentry()` + `reportError()`
