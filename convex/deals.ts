@@ -25,6 +25,7 @@ export const spend = mutation({
   handler: async (ctx, { id, pct }) => {
     const deal = await ctx.db.get(id);
     if (!deal) throw new Error("deal not found");
+    if (!Number.isFinite(pct) || pct < 0) throw new Error("pct must be finite and non-negative");
     const remainingPct = Math.max(0, deal.remainingPct - pct);
     await ctx.db.patch(id, { remainingPct, harvested: remainingPct === 0 || deal.harvested });
   },
