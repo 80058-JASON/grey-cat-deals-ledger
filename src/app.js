@@ -164,8 +164,12 @@ function card(d){
 }
 
 function renderForecast(active){
-  const weeks = [0,0,0,0];
-  for(const d of active){ const dl = daysLeft(d); if(dl>=0 && dl<28) weeks[Math.floor(dl/7)] += remainingUsd(d); }
+  const lastDay = 30;
+  const weeks = Array(Math.floor(lastDay / 7) + 1).fill(0);
+  for(const d of active){
+    const dl = daysLeft(d);
+    if(dl >= 0 && dl <= lastDay) weeks[Math.floor(dl / 7)] += remainingUsd(d);
+  }
   const max = Math.max(...weeks, 1);
   $("#forecast").innerHTML = weeks.map((v,i)=>
     `<div class="frow"><span>${i===0?"This week":"Week +"+i}</span>

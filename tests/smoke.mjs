@@ -140,6 +140,27 @@ try {
   check("rescue remaining and burn", plan.includes(`Remaining: ${formatUsd(remainingUsd(soon))}`) && plan.includes(`Per-day burn: ${formatUsd(burnPerDay(soon, NOW))}/day`));
   check("rescue trap text", plan.includes("Promo code PRESAGEDEV26") && plan.includes("Watch \\ backslash; and comma, plus"));
   check("rescue empty state", buildRescuePlan([], { now: NOW }).includes("No active deals"));
+
+  // Render the offline dashboard across the last full week and the partial week.
+  const forecast = {};
+  const deals = [27, 28, 29, 30, 31].map((day) => ({
+    ...fixture[0], id: String(day), valueUsd: day * 2, expiresAt: NOW + day * DAY,
+  }));
+  globalThis.window = {};
+  Object.defineProperty(globalThis, "localStorage", { value: { getItem: () => JSON.stringify(deals) } });
+  globalThis.document = {
+    addEventListener() {},
+    querySelector: (sel) => sel === "#forecast" ? forecast : { hidden: true, addEventListener() {} },
+  };
+  const originalNow = Date.now;
+  try {
+    Date.now = () => NOW;
+    await import("../src/app.js");
+  } finally {
+    Date.now = originalNow;
+  }
+  const amounts = [...forecast.innerHTML.matchAll(/<b>([^<]+)<\/b>/g)].map(m => m[1]);
+  check("forecast includes days 28–30 but not 31", amounts.join(",") === "$0,$0,$0,$27,$87");
 } finally {
   server.kill();
 }
