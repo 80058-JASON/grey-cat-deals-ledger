@@ -17,7 +17,13 @@ export const add = mutation({
     valueUsd: v.number(), remainingPct: v.number(), expiresAt: v.number(),
     url: v.optional(v.string()), trap: v.optional(v.string()),
   },
-  handler: async (ctx, args) => ctx.db.insert("deals", { ...args, harvested: false }),
+  handler: async (ctx, args) => {
+    const { valueUsd, remainingPct, expiresAt } = args;
+    if (!Number.isFinite(valueUsd) || valueUsd < 0) throw new Error("valueUsd must be finite and non-negative");
+    if (!(remainingPct >= 0 && remainingPct <= 100)) throw new Error("remainingPct must be between 0 and 100");
+    if (Number.isNaN(new Date(expiresAt).getTime())) throw new Error("expiresAt must be a valid timestamp");
+    return ctx.db.insert("deals", { ...args, harvested: false });
+  },
 });
 
 export const spend = mutation({
